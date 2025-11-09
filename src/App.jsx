@@ -4,16 +4,19 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import MyJumbo from './components/MyJumbo';
 import MyHome from './components/MyHome';
 import MyMovieDetails from './components/MyMovieDetails';
+import MyLoader from './components/MyLoader';
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={ <MyHome />} /> 
-        <Route path="/Jumbo" element={ <MyJumbo />} /> 
-        <Route path="/details/:id" element={ <MyMovieDetails />} /> 
-      </Routes>
-    </Router>
+    <MyLoader>
+      <Router>
+        <Routes>
+          <Route path="/" element={<MyHome />} />
+          <Route path="/Jumbo" element={<MyJumbo />} />
+          <Route path="/details/:id" element={<MyMovieDetails />} />
+        </Routes>
+      </Router>
+    </MyLoader>
   )
 }
 

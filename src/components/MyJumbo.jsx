@@ -2,19 +2,26 @@ import { Link } from "react-router"
 import MyMovieCard from "./MyMovieCard"
 import axios from 'axios';
 import { useState, useEffect } from 'react';
+import { useLoader } from "../components/MyLoader"; 
 
 const MyJumbo = () => {
 
     const [movies, setMovies] = useState([]);
+    const { showLoader, hideLoader } = useLoader();
 
     useEffect(() => {
+        showLoader();
+
         axios.get('http://127.0.0.1:3000/movies')
             .then(res => {
                 setMovies(res.data)
             })
             .catch(err => {
                 console.error('ERRORE:', err);
-            });
+            })
+            .finally(()=>{
+                hideLoader()
+            })
     }, []);
 
 
